@@ -1,5 +1,26 @@
 [
     {
+        "titulo": "Introducción a las redes neuronales: biología, estructura e historia",
+        "descripcion": "Explica la inspiración biológica de las redes neuronales, la organización y propagación de señales en una red artificial y los principales hitos históricos presentados entre 1943 y 2017.",
+        "archivo": "videos/003-introduccion-a-las-redes-neuronales-motivacion-e-historia.mp4",
+        "poster": "assets/003-introduccion-a-las-redes-neuronales-motivacion-e-historia-poster.jpg",
+        "duracion_segundos": 182,
+        "orientacion": "horizontal",
+        "categorias": [
+            "Aprendizaje automático",
+            "Redes neuronales"
+        ],
+        "etiquetas": [
+            "neurona biológica",
+            "capas de una red neuronal",
+            "perceptrón",
+            "retropropagación",
+            "Transformer",
+            "historia de las redes neuronales"
+        ],
+        "fecha": "2026-11-26"
+    },
+    {
         "titulo": "Gradiente normal a superficies de nivel y optimización",
         "descripcion": "Interpretación geométrica del gradiente como vector normal a las superficies de nivel y su relación con la optimización de funciones.",
         "archivo": "videos/002-gradiente-normal-a-superficies-de-nivel-ligado-a-optimizacion.mp4",
