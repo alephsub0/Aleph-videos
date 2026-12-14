@@ -1,5 +1,28 @@
 [
     {
+        "titulo": "Teleportación cuántica paso a paso",
+        "descripcion": "Derivación del circuito de teleportación de un cúbit. Alice y Bob comparten un par de Bell y usan dos bits clásicos para recuperar el estado desconocido. El ejemplo del resultado 11 muestra cómo actúan las correcciones X y Z.",
+        "archivo": "videos/004-teleportacion-cuantica.mp4",
+        "poster": "assets/004-teleportacion-cuantica-poster.jpg",
+        "duracion_segundos": 193,
+        "orientacion": "vertical",
+        "categorias": [
+            "Computación cuántica",
+            "Física"
+        ],
+        "etiquetas": [
+            "teleportación cuántica",
+            "entrelazamiento cuántico",
+            "estado de Bell",
+            "cúbit",
+            "compuerta Hadamard",
+            "CNOT",
+            "compuertas de Pauli",
+            "medición cuántica"
+        ],
+        "fecha": "2026-12-14"
+    },
+    {
         "titulo": "Introducción a las redes neuronales: biología, estructura e historia",
         "descripcion": "Explica la inspiración biológica de las redes neuronales, la organización y propagación de señales en una red artificial y los principales hitos históricos presentados entre 1943 y 2017.",
         "archivo": "videos/003-introduccion-a-las-redes-neuronales-motivacion-e-historia.mp4",
