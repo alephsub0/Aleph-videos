@@ -1,5 +1,26 @@
 [
     {
+        "titulo": "El algoritmo de Deutsch",
+        "descripcion": "Derivamos paso a paso cómo el retroceso de fase y la interferencia permiten distinguir con certeza una función constante de una balanceada con una sola consulta al oráculo cuántico ideal. Comparamos el resultado con las dos consultas del método clásico determinista.",
+        "archivo": "videos/005-algoritmo-de-deutsch.mp4",
+        "poster": "assets/005-algoritmo-de-deutsch-poster.jpg",
+        "duracion_segundos": 167,
+        "orientacion": "vertical",
+        "categorias": [
+            "Computación cuántica"
+        ],
+        "etiquetas": [
+            "algoritmo de Deutsch",
+            "función constante",
+            "función balanceada",
+            "oráculo cuántico",
+            "compuerta de Hadamard",
+            "retroceso de fase",
+            "interferencia cuántica"
+        ],
+        "fecha": "2026-12-15"
+    },
+    {
         "titulo": "Teleportación cuántica paso a paso",
         "descripcion": "Derivación del circuito de teleportación de un cúbit. Alice y Bob comparten un par de Bell y usan dos bits clásicos para recuperar el estado desconocido. El ejemplo del resultado 11 muestra cómo actúan las correcciones X y Z.",
         "archivo": "videos/004-teleportacion-cuantica.mp4",
