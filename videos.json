@@ -1,5 +1,25 @@
 [
     {
+        "titulo": "Codificación superdensa",
+        "descripcion": "Explicación intuitiva y derivación matemática del protocolo de codificación superdensa para transmitir dos bits clásicos enviando un solo cúbit mediante un par entrelazado previo.",
+        "archivo": "videos/006-codificacion-superdensa.mp4",
+        "poster": "assets/006-codificacion-superdensa-poster.jpg",
+        "duracion_segundos": 125,
+        "orientacion": "vertical",
+        "categorias": [
+            "Computación cuántica"
+        ],
+        "etiquetas": [
+            "codificación superdensa",
+            "entrelazamiento cuántico",
+            "estados de Bell",
+            "compuertas cuánticas",
+            "cúbit",
+            "protocolo cuántico"
+        ],
+        "fecha": "2026-12-15"
+    },
+    {
         "titulo": "El algoritmo de Deutsch",
         "descripcion": "Derivamos paso a paso cómo el retroceso de fase y la interferencia permiten distinguir con certeza una función constante de una balanceada con una sola consulta al oráculo cuántico ideal. Comparamos el resultado con las dos consultas del método clásico determinista.",
         "archivo": "videos/005-algoritmo-de-deutsch.mp4",
