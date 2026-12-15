@@ -4,12 +4,48 @@ const lista = document.getElementById("lista");
 const buscar = document.getElementById("buscar");
 const orden = document.getElementById("orden");
 const contador = document.getElementById("contador");
-const totalVideos = document.getElementById("totalVideos");
+const toggleFiltros = document.getElementById("toggleFiltros");
+const cuadricula = document.getElementById("cuadricula");
+const temas = document.getElementById("temas");
+const dialogo = document.getElementById("reproductor");
+const reproductor = dialogo.querySelector("video");
+const errorVideo = document.getElementById("errorVideo");
+const tema = document.getElementById("tema");
 const filtros = document.getElementById("filtros");
 const categoryOptions = document.getElementById("categoryOptions");
 let videos = [];
+let porTemas = false;
 
 document.getElementById("anio").textContent = new Date().getFullYear();
+
+const esquema = matchMedia("(prefers-color-scheme: dark)");
+function actualizarTema() {
+  const preferencia = document.documentElement.style.colorScheme;
+  const oscuro = preferencia ? preferencia === "dark" : esquema.matches;
+  tema.setAttribute("aria-pressed", String(oscuro));
+  tema.title = oscuro ? "Activar modo claro" : "Activar modo oscuro";
+}
+actualizarTema();
+esquema.addEventListener("change", actualizarTema);
+tema.addEventListener("click", () => {
+  const valor = tema.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+  document.documentElement.style.colorScheme = valor;
+  actualizarTema();
+  try { localStorage.setItem("aleph-tema", valor); } catch {}
+});
+
+// Curvas de la portada. La amplitud y la fase varían entre trazos.
+const curvas = document.getElementById("curvas");
+for (let i = 0; i <= 16; i++) {
+  const trazo = document.createElementNS(curvas.namespaceURI, "path");
+  const puntos = [];
+  for (let x = 0; x <= 620; x += 2) {
+    const y = 120 + (45 + 3 * i) * Math.sin(x / 57 + i / 8) * Math.cos((x - 380) / 350);
+    puntos.push(x + "," + y.toFixed(1));
+  }
+  trazo.setAttribute("d", "M" + puntos.join(" "));
+  curvas.append(trazo);
+}
 
 function urlSegura(ruta) {
   if (typeof ruta !== "string" || !ruta.trim()) return null;
@@ -29,11 +65,11 @@ function elemento(etiqueta, contenido, clase) {
 }
 
 function fechaLegible(fecha) {
-  if (!fecha) return "ALEPHSUB0 / VIDEO";
+  if (!fecha) return "";
   const valor = new Date(`${fecha}T12:00:00`);
   return Number.isNaN(valor.getTime())
     ? fecha
-    : valor.toLocaleDateString("es-EC", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
+    : valor.toLocaleDateString("es-EC", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 function orientacionVideo(video) {
@@ -48,89 +84,156 @@ function duracionVideo(video) {
   const segundos = Math.round(Number(video.duracion_segundos));
   if (!Number.isFinite(segundos) || segundos <= 0) return video.duracion || "";
   const minutos = Math.floor(segundos / 60);
-  return `${String(minutos).padStart(2, "0")}:${String(segundos % 60).padStart(2, "0")}`;
+  return `${minutos}:${String(segundos % 60).padStart(2, "0")}`;
 }
 
 function opcionesCategoria() {
   const categorias = [...new Set(videos.flatMap(categoriasVideo))].sort((a, b) => a.localeCompare(b, "es"));
-  categoryOptions.replaceChildren();
-  for (const categoria of ["Todas las categorías", ...categorias]) {
-    const valor = categoria === "Todas las categorías" ? "todas" : categoria;
-    const etiqueta = elemento("label", "", "filter-option");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "categoria";
-    radio.value = valor;
-    radio.checked = valor === "todas";
-    const nombre = elemento("span", categoria);
-    const cantidad = valor === "todas" ? videos.length : videos.filter(video => categoriasVideo(video).includes(valor)).length;
-    etiqueta.append(radio, nombre, elemento("small", String(cantidad)));
-    categoryOptions.append(etiqueta);
+  for (const categoria of categorias) {
+    const cantidad = videos.filter(video => categoriasVideo(video).includes(categoria)).length;
+    categoryOptions.add(new Option(`${categoria} (${cantidad})`, categoria));
   }
 }
 
+function liberarVideo(medio) {
+  medio.pause();
+  medio.removeAttribute("src");
+  medio.load();
+}
+
+let cancelarAvance = () => {};
+function iniciarAvance(evento, miniatura, url) {
+  cancelarAvance();
+  if (evento.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches
+    || navigator.connection?.saveData || dialogo.open) return;
+
+  let avance;
+  let reloj = setTimeout(() => {
+    avance = document.createElement("video");
+    avance.muted = true;
+    avance.playsInline = true;
+    avance.setAttribute("aria-hidden", "true");
+    avance.src = url;
+    miniatura.append(avance);
+    avance.addEventListener("ended", detener);
+    avance.play().then(() => {
+      if (!avance.isConnected) return;
+      avance.classList.add("playing");
+      reloj = setTimeout(detener, 5000);
+    }).catch(detener);
+  }, 350);
+
+  function detener() {
+    clearTimeout(reloj);
+    if (avance?.isConnected) {
+      avance.remove();
+      liberarVideo(avance);
+    }
+    if (cancelarAvance === detener) cancelarAvance = () => {};
+  }
+  cancelarAvance = detener;
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) cancelarAvance();
+});
+
+function abrirVideo(video) {
+  cancelarAvance();
+  const url = urlSegura(video.archivo);
+  document.getElementById("tituloVideo").textContent = video.titulo;
+  document.getElementById("original").href = url;
+  errorVideo.textContent = "";
+  dialogo.classList.toggle("vertical", orientacionVideo(video) === "vertical");
+  reproductor.poster = urlSegura(video.poster) || "";
+  reproductor.src = url;
+  dialogo.showModal();
+  reproductor.play().catch(() => {
+    // El navegador puede exigir que el usuario pulse el control nativo.
+  });
+}
+
+reproductor.addEventListener("error", () => {
+  if (dialogo.open) errorVideo.textContent = "No se pudo reproducir el video.";
+});
+document.getElementById("cerrar").addEventListener("click", () => dialogo.close());
+dialogo.addEventListener("click", evento => {
+  if (evento.target === dialogo) dialogo.close();
+});
+dialogo.addEventListener("close", () => liberarVideo(reproductor));
+
 function crearTarjeta(video, indice) {
   const articulo = elemento("article", "", "video-card");
-  const url = urlSegura(video.archivo);
-  const media = elemento("a", "", "video-preview");
-  media.href = url;
-  media.target = "_blank";
-  media.rel = "noopener noreferrer";
-  media.setAttribute("aria-label", `Abrir ${video.titulo} en una pestaña nueva`);
-  if (orientacionVideo(video) === "vertical") media.classList.add("vertical");
+  if (orientacionVideo(video) === "vertical") articulo.classList.add("vertical");
+  const media = elemento("button", "", "video-preview");
+  media.type = "button";
+  media.setAttribute("aria-label", `Reproducir ${video.titulo}`);
+  media.setAttribute("aria-haspopup", "dialog");
+  media.addEventListener("click", () => abrirVideo(video));
+  media.addEventListener("pointerenter", evento => iniciarAvance(evento, media, urlSegura(video.archivo)));
+  media.addEventListener("pointerleave", () => cancelarAvance());
   const poster = urlSegura(video.poster);
   if (poster) {
     const imagen = document.createElement("img");
-    imagen.src = poster;
     imagen.alt = "";
-    imagen.loading = indice === 0 ? "eager" : "lazy";
+    imagen.loading = indice < 2 ? "eager" : "lazy";
+    imagen.addEventListener("error", () => imagen.remove());
+    imagen.src = poster;
     media.append(imagen);
-  } else {
-    media.append(elemento("span", "∑", "preview-fallback"));
   }
 
-  const arriba = elemento("div", "", "preview-top");
-  arriba.append(elemento("span", orientacionVideo(video) === "vertical" ? "VERTICAL" : "HORIZONTAL", "preview-type"));
-  media.append(arriba);
-
-  const play = elemento("span", "", "preview-play");
-  play.setAttribute("aria-hidden", "true");
-  play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8a1 1 0 0 1 1.5-.86l12.1 8.2a1 1 0 0 1 0 1.72L8.5 21.06A1 1 0 0 1 7 20.2Z"/></svg>';
-  media.append(play);
-
-  const abajo = elemento("div", "", "preview-bottom");
-  abajo.append(elemento("span", `VIDEO / ${String(indice + 1).padStart(3, "0")}`, "preview-index"));
-  const duracion = duracionVideo(video);
-  if (duracion) abajo.append(elemento("span", duracion, "preview-duration"));
-  media.append(abajo);
-
   const cuerpo = elemento("div", "", "card-content");
-  cuerpo.append(elemento("p", "VIDEO EDUCATIVO", "card-overline"));
-  const chips = elemento("div", "", "card-categories");
-  categoriasVideo(video).forEach(categoria => chips.append(elemento("span", categoria, "category-chip")));
-  if (chips.childElementCount) cuerpo.append(chips);
-  cuerpo.append(elemento("h3", video.titulo), elemento("p", video.descripcion || "Una nueva perspectiva sobre ciencia y matemática.", "card-description"));
+  const meta = elemento("div", "", "card-meta");
+  for (const categoria of categoriasVideo(video)) {
+    meta.append(elemento("span", categoria, "category-chip"));
+  }
+  const duracion = duracionVideo(video);
+  if (duracion) meta.append(elemento("span", duracion, "duration"));
+  if (meta.childElementCount) cuerpo.append(meta);
+  cuerpo.append(elemento("h3", video.titulo));
+  if (video.descripcion) cuerpo.append(elemento("p", video.descripcion, "card-description"));
+
   const pie = elemento("div", "", "card-bottom");
-  pie.append(elemento("span", fechaLegible(video.fecha), "card-date"));
-  const accion = elemento("a", "Abrir video", "card-action");
-  accion.href = url;
-  accion.target = "_blank";
-  accion.rel = "noopener noreferrer";
-  accion.setAttribute("aria-label", `Abrir ${video.titulo} en una pestaña nueva`);
-  accion.append(elemento("span", "↗"));
+  const accion = elemento("button", "Ver video", "card-action");
+  accion.type = "button";
+  accion.setAttribute("aria-label", `Ver video: ${video.titulo}`);
+  accion.setAttribute("aria-haspopup", "dialog");
+  accion.addEventListener("click", () => abrirVideo(video));
   pie.append(accion);
+  if (video.fecha) pie.append(elemento("span", fechaLegible(video.fecha), "card-date"));
   cuerpo.append(pie);
   articulo.append(media, cuerpo);
   return articulo;
 }
 
+function mostrarTemas(resultados, categoria) {
+  const grupos = new Map();
+  for (const video of resultados) {
+    const nombres = categoria ? [categoria] : categoriasVideo(video);
+    for (const nombre of nombres.length ? nombres : ["Otros videos"]) {
+      if (!grupos.has(nombre)) grupos.set(nombre, []);
+      grupos.get(nombre).push(video);
+    }
+  }
+  for (const [nombre, grupo] of grupos) {
+    const detalle = elemento("details", "", "topic");
+    detalle.open = true;
+    detalle.append(elemento("summary", nombre), ...grupo.map(crearTarjeta));
+    lista.append(detalle);
+  }
+}
+
+function normalizar(texto) {
+  return texto.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
 function render() {
-  const consulta = buscar.value.trim().toLocaleLowerCase("es");
-  const categoria = filtros.elements.categoria?.value || "todas";
+  cancelarAvance();
+  const consulta = normalizar(buscar.value.trim());
+  const categoria = filtros.elements.categoria.value;
   const orientacion = filtros.elements.orientacion.value;
   const duracion = filtros.elements.duracion.value;
   const resultados = videos.filter(video => {
-    const texto = `${video.titulo} ${video.descripcion || ""} ${categoriasVideo(video).join(" ")} ${Array.isArray(video.etiquetas) ? video.etiquetas.join(" ") : ""}`.toLocaleLowerCase("es");
+    const texto = normalizar(`${video.titulo} ${video.descripcion || ""} ${categoriasVideo(video).join(" ")} ${Array.isArray(video.etiquetas) ? video.etiquetas.join(" ") : ""}`);
     const segundos = Number(video.duracion_segundos);
     const coincideDuracion = duracion === "todas"
       || (Number.isFinite(segundos) && segundos > 0 && (
@@ -139,7 +242,7 @@ function render() {
         || (duracion === "larga" && segundos > 600)
       ));
     return texto.includes(consulta)
-      && (categoria === "todas" || categoriasVideo(video).includes(categoria))
+      && (!categoria || categoriasVideo(video).includes(categoria))
       && (orientacion === "todas" || orientacionVideo(video) === orientacion)
       && coincideDuracion;
   });
@@ -149,17 +252,46 @@ function render() {
     return (b.fecha || "").localeCompare(a.fecha || "");
   });
 
-  totalVideos.textContent = String(videos.length).padStart(2, "0");
-  contador.textContent = `${String(resultados.length).padStart(2, "0")} ${resultados.length === 1 ? "VIDEO ENCONTRADO" : "VIDEOS ENCONTRADOS"}`;
+  orden.hidden = videos.length <= 1;
+  const activos = [categoria, orientacion !== "todas", duracion !== "todas"].filter(Boolean).length;
+  document.getElementById("activos").textContent = activos || "";
+  contador.textContent = String(resultados.length);
+  contador.setAttribute("aria-label", `${resultados.length} ${resultados.length === 1 ? "video" : "videos"}`);
+  lista.classList.toggle("featured", !porTemas && videos.length === 1);
+  lista.classList.toggle("by-topic", porTemas);
   lista.replaceChildren();
   if (!resultados.length) {
-    lista.append(elemento("div", videos.length
-      ? "No encontramos videos con ese criterio. Prueba otra búsqueda."
-      : "Próximamente encontrarás aquí los videos publicados.", "message"));
-    return;
+    const mensaje = elemento("div", videos.length
+      ? "No encontramos videos con esos criterios."
+      : "Próximamente encontrarás aquí los videos publicados.", "message");
+    if (videos.length) {
+      const limpiar = elemento("button", "Ver todos los videos");
+      limpiar.addEventListener("click", () => {
+        filtros.reset();
+        buscar.focus();
+      });
+      mensaje.append(limpiar);
+    }
+    lista.append(mensaje);
+  } else if (porTemas) {
+    mostrarTemas(resultados, categoria);
+  } else {
+    lista.append(...resultados.map(crearTarjeta));
   }
-  resultados.forEach((video, indice) => lista.append(crearTarjeta(video, indice)));
 }
+
+toggleFiltros.addEventListener("click", () => {
+  filtros.hidden = !filtros.hidden;
+  toggleFiltros.setAttribute("aria-expanded", String(!filtros.hidden));
+});
+function cambiarVista(agrupar) {
+  porTemas = agrupar;
+  cuadricula.setAttribute("aria-pressed", String(!agrupar));
+  temas.setAttribute("aria-pressed", String(agrupar));
+  render();
+}
+cuadricula.addEventListener("click", () => cambiarVista(false));
+temas.addEventListener("click", () => cambiarVista(true));
 
 buscar.addEventListener("input", render);
 orden.addEventListener("change", render);
@@ -169,7 +301,6 @@ filtros.addEventListener("reset", () => {
   orden.value = "recientes";
   requestAnimationFrame(render);
 });
-if (window.matchMedia("(max-width: 620px)").matches) document.getElementById("filterDetails").open = false;
 
 (async () => {
   try {
@@ -182,8 +313,7 @@ if (window.matchMedia("(max-width: 620px)").matches) document.getElementById("fi
     render();
   } catch (error) {
     console.error(error);
-    totalVideos.textContent = "00";
-    contador.textContent = "COLECCIÓN NO DISPONIBLE";
+    contador.textContent = "";
     lista.replaceChildren(elemento("div", "No se pudo cargar la galería. Revisa el archivo videos.json.", "message"));
   }
 })();

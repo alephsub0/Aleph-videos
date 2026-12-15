@@ -42,8 +42,11 @@ El proceso comprende la planificación de escenas, la elaboración y revisión d
 
 Este repositorio contiene exclusivamente los videos terminados y aprobados para su publicación.
 
-Los videos están disponibles para su visualización en una galería web pública.
-La miniatura y la acción «Abrir video» abren el archivo MP4 original en una pestaña nueva.
+La galería destaca el video cuando solo hay uno publicado. Al añadir más videos, la cuadrícula muestra las miniaturas horizontales encima del texto y las verticales a su izquierda. También se puede explorar la colección en una lista agrupada por temas.
+
+Al mantener el puntero sobre una miniatura se reproduce un avance silencioso de cinco segundos. La galería omite el avance si el navegador indica una preferencia por el movimiento reducido o el ahorro de datos.
+
+La miniatura y el botón «Ver video» abren el reproductor integrado. Desde allí se puede abrir el MP4 original en otra pestaña. El botón de la cabecera permite alternar entre el modo claro y el oscuro y guarda la preferencia en el navegador.
 
 El código fuente, los guiones de producción, los recursos de trabajo y las configuraciones se mantienen en un repositorio privado independiente.
 
@@ -54,7 +57,7 @@ El código fuente, los guiones de producción, los recursos de trabajo y las con
 - `videos.json`: datos de cada video y filtros de la galería.
 - `assets/`: logotipos e imágenes de vista previa.
 
-Cada entrada de `videos.json` incluye `titulo`, `descripcion`, `archivo`, `fecha`, `poster`, `duracion_segundos`, `orientacion` (`horizontal` o `vertical`), `categorias` y `etiquetas`. La duración visible se calcula a partir de `duracion_segundos`; las categorías alimentan automáticamente el panel lateral y las etiquetas amplían la búsqueda.
+Cada entrada de `videos.json` incluye `titulo`, `descripcion`, `archivo`, `fecha`, `poster`, `duracion_segundos`, `orientacion` (`horizontal` o `vertical`), `categorias` y `etiquetas`. La duración visible se calcula a partir de `duracion_segundos`. Las categorías determinan los temas y las opciones del filtro de categoría. Las etiquetas amplían la búsqueda.
 
 ## Créditos
 
