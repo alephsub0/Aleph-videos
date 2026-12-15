@@ -1,5 +1,26 @@
 [
     {
+        "titulo": "Suma y producto de cardinales finitos",
+        "descripcion": "Usamos un triángulo de puntos para demostrar que la suma de todos los cardinales finitos positivos es numerable y que su producto tiene la cardinalidad del continuo.",
+        "archivo": "videos/008-suma-y-producto-de-cardinales-finitos.mp4",
+        "poster": "assets/008-suma-y-producto-de-cardinales-finitos-poster.jpg",
+        "duracion_segundos": 90,
+        "orientacion": "vertical",
+        "categorias": [
+            "Teoría de conjuntos"
+        ],
+        "etiquetas": [
+            "aritmética cardinal",
+            "suma cardinal",
+            "producto cardinal",
+            "conjuntos numerables",
+            "sucesiones binarias",
+            "conjunto potencia",
+            "cardinalidad del continuo"
+        ],
+        "fecha": "2026-12-15"
+    },
+    {
         "titulo": "Jerarquía de von Neumann y construcción de la clase universal",
         "descripcion": "Construimos los primeros niveles de la jerarquía de von Neumann y demostramos por contradicción que su unión abarca todos los conjuntos.",
         "archivo": "videos/007-jerarquia-de-von-neumann.mp4",
