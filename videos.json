@@ -25,7 +25,7 @@
         "descripcion": "Derivación del circuito de teleportación de un cúbit. Alice y Bob comparten un par de Bell y usan dos bits clásicos para recuperar el estado desconocido. El ejemplo del resultado 11 muestra cómo actúan las correcciones X y Z.",
         "archivo": "videos/004-teleportacion-cuantica.mp4",
         "poster": "assets/004-teleportacion-cuantica-poster.jpg",
-        "duracion_segundos": 193,
+        "duracion_segundos": 194,
         "orientacion": "vertical",
         "categorias": [
             "Computación cuántica",
