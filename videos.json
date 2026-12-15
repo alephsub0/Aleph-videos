@@ -1,5 +1,26 @@
 [
     {
+        "titulo": "Jerarquía de von Neumann y construcción de la clase universal",
+        "descripcion": "Construimos los primeros niveles de la jerarquía de von Neumann y demostramos por contradicción que su unión abarca todos los conjuntos.",
+        "archivo": "videos/007-jerarquia-de-von-neumann.mp4",
+        "poster": "assets/007-jerarquia-de-von-neumann-poster.jpg",
+        "duracion_segundos": 123,
+        "orientacion": "vertical",
+        "categorias": [
+            "Teoría de conjuntos"
+        ],
+        "etiquetas": [
+            "jerarquía de von Neumann",
+            "clase universal",
+            "ordinales",
+            "conjunto potencia",
+            "axioma de regularidad",
+            "axioma de reemplazo",
+            "axioma de elección"
+        ],
+        "fecha": "2026-12-15"
+    },
+    {
         "titulo": "Codificación superdensa",
         "descripcion": "Explicación intuitiva y derivación matemática del protocolo de codificación superdensa para transmitir dos bits clásicos enviando un solo cúbit mediante un par entrelazado previo.",
         "archivo": "videos/006-codificacion-superdensa.mp4",
@@ -21,7 +42,7 @@
     },
     {
         "titulo": "El algoritmo de Deutsch",
-        "descripcion": "Derivamos paso a paso cómo el retroceso de fase y la interferencia permiten distinguir con certeza una función constante de una balanceada con una sola consulta al oráculo cuántico ideal.",
+        "descripcion": "Derivamos paso a paso cómo el retroceso de fase y la interferencia permiten distinguir con certeza una función constante de una balanceada con una sola consulta al oráculo cuántico ideal. Comparamos el resultado con las dos consultas del método clásico determinista.",
         "archivo": "videos/005-algoritmo-de-deutsch.mp4",
         "poster": "assets/005-algoritmo-de-deutsch-poster.jpg",
         "duracion_segundos": 167,
@@ -42,13 +63,14 @@
     },
     {
         "titulo": "Teleportación cuántica paso a paso",
-        "descripcion": "Derivación del circuito de teleportación de un cúbit. Alice y Bob comparten un par de Bell y usan dos bits clásicos para recuperar el estado desconocido.",
+        "descripcion": "Derivación del circuito de teleportación de un cúbit. Alice y Bob comparten un par de Bell y usan dos bits clásicos para recuperar el estado desconocido. El ejemplo del resultado 11 muestra cómo actúan las correcciones X y Z.",
         "archivo": "videos/004-teleportacion-cuantica.mp4",
         "poster": "assets/004-teleportacion-cuantica-poster.jpg",
         "duracion_segundos": 194,
         "orientacion": "vertical",
         "categorias": [
-            "Computación cuántica"
+            "Computación cuántica",
+            "Física"
         ],
         "etiquetas": [
             "teleportación cuántica",
@@ -91,7 +113,8 @@
         "duracion_segundos": 109,
         "orientacion": "horizontal",
         "categorias": [
-            "Cálculo multivariable"
+            "Cálculo multivariable",
+            "Optimización matemática"
         ],
         "etiquetas": [
             "gradiente",
@@ -110,7 +133,8 @@
         "duracion_segundos": 107,
         "orientacion": "horizontal",
         "categorias": [
-            "Aprendizaje automático"
+            "Estadística",
+            "Análisis de datos"
         ],
         "etiquetas": [
             "agrupamiento jerárquico",
