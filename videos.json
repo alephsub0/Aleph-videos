@@ -10,9 +10,12 @@
             "Computación cuántica"
         ],
         "etiquetas": [
-            "física cuántica",
+            "algoritmo de Deutsch",
+            "función constante",
             "función balanceada",
+            "oráculo cuántico",
             "compuerta de Hadamard",
+            "retroceso de fase",
             "interferencia cuántica"
         ],
         "fecha": "2026-12-15"
@@ -25,15 +28,18 @@
         "duracion_segundos": 193,
         "orientacion": "vertical",
         "categorias": [
-            "Computación cuántica"
+            "Computación cuántica",
+            "Física"
         ],
         "etiquetas": [
-            "física cuántica",
+            "teleportación cuántica",
             "entrelazamiento cuántico",
             "estado de Bell",
-            "compuerta de Hadamard",
-            "compuerta CNOT",
-            "compuertas de Pauli"
+            "cúbit",
+            "compuerta Hadamard",
+            "CNOT",
+            "compuertas de Pauli",
+            "medición cuántica"
         ],
         "fecha": "2026-12-14"
     },
@@ -45,13 +51,16 @@
         "duracion_segundos": 182,
         "orientacion": "horizontal",
         "categorias": [
-            "Aprendizaje automático"
+            "Aprendizaje automático",
+            "Redes neuronales"
         ],
         "etiquetas": [
             "neurona biológica",
+            "capas de una red neuronal",
             "perceptrón",
             "retropropagación",
-            "arquitectura Transformer"
+            "Transformer",
+            "historia de las redes neuronales"
         ],
         "fecha": "2026-11-26"
     },
@@ -63,30 +72,35 @@
         "duracion_segundos": 109,
         "orientacion": "horizontal",
         "categorias": [
-            "Cálculo multivariable"
+            "Cálculo multivariable",
+            "Optimización matemática"
         ],
         "etiquetas": [
+            "gradiente",
+            "superficies de nivel",
             "vector normal",
             "derivadas parciales",
-            "optimización matemática"
+            "optimización"
         ],
         "fecha": "2026-11-13"
     },
     {
-        "titulo": "Agrupamiento jerárquico",
-        "descripcion": "Introducción al agrupamiento jerárquico y sus funciones de enlace.",
+        "titulo": "Agrupamiento jerárquico con siete números mediante enlace simple",
+        "descripcion": "Construimos un dendrograma con siete números, resolvemos dos fusiones empatadas a distancia 10 y trazamos un corte a altura 12 para identificar dos grupos.",
         "archivo": "videos/001-clustering.mp4",
         "poster": "assets/001-clustering-poster.jpg",
         "duracion_segundos": 107,
         "orientacion": "horizontal",
         "categorias": [
-            "Aprendizaje automático"
+            "Estadística",
+            "Análisis de datos"
         ],
         "etiquetas": [
-            "aprendizaje no supervisado",
-            "clustering",
+            "agrupamiento jerárquico",
+            "enlace simple",
             "dendrograma",
-            "enlace simple"
+            "distancia absoluta",
+            "corte horizontal"
         ],
         "fecha": "2026-11-13"
     }
