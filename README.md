@@ -42,7 +42,7 @@ El proceso comprende la planificación de escenas, la elaboración y revisión d
 
 Este repositorio contiene exclusivamente los videos terminados y aprobados para su publicación.
 
-La galería destaca el video cuando solo hay uno publicado. Al añadir más videos, la cuadrícula muestra las miniaturas horizontales encima del texto y las verticales a su izquierda. También se puede explorar la colección en una lista agrupada por temas.
+La galería destaca el video cuando solo hay uno publicado. Al añadir más videos, la cuadrícula muestra tres tarjetas por fila en escritorio, dos en pantallas medianas y una en móviles. También se puede explorar la colección en una lista agrupada por temas.
 
 Al mantener el puntero sobre una miniatura se reproduce un avance silencioso de cinco segundos. La galería omite el avance si el navegador indica una preferencia por el movimiento reducido o el ahorro de datos.
 
@@ -57,7 +57,9 @@ El código fuente, los guiones de producción, los recursos de trabajo y las con
 - `videos.json`: datos de cada video y filtros de la galería.
 - `assets/`: logotipos e imágenes de vista previa.
 
-Cada entrada de `videos.json` incluye `titulo`, `descripcion`, `archivo`, `fecha`, `poster`, `duracion_segundos`, `orientacion` (`horizontal` o `vertical`), `categorias` y `etiquetas`. La duración visible se calcula a partir de `duracion_segundos`. Las categorías determinan los temas y las opciones del filtro de categoría. Las etiquetas amplían la búsqueda.
+Cada entrada de `videos.json` incluye `titulo`, `descripcion`, `archivo`, `fecha`, `poster`, `duracion_segundos`, `orientacion` (`horizontal` o `vertical`), `categorias` y `etiquetas`. La duración visible se calcula a partir de `duracion_segundos`.
+
+Para que cada video aparezca una sola vez en la lista por temas, usa una categoría principal en `categorias`. La colección actual se organiza en Aprendizaje automático, Cálculo multivariable y Computación cuántica. En `etiquetas`, añade conceptos específicos o sinónimos que faciliten la búsqueda, como «dendrograma» y «clustering» para el video de agrupamiento jerárquico. El buscador también consulta el título y la descripción.
 
 ## Créditos
 

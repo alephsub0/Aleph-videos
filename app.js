@@ -175,7 +175,7 @@ function crearTarjeta(video, indice) {
   if (poster) {
     const imagen = document.createElement("img");
     imagen.alt = "";
-    imagen.loading = indice < 2 ? "eager" : "lazy";
+    imagen.loading = indice < 3 ? "eager" : "lazy";
     imagen.addEventListener("error", () => imagen.remove());
     imagen.src = poster;
     media.append(imagen);

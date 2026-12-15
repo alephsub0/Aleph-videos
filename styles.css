@@ -40,7 +40,7 @@ svg:not(.waves) {
 .shell { width: min(100% - 96px, 1180px); margin-inline: auto; }
 .site-header { background: var(--paper); border-bottom: 1px solid var(--border); }
 .header-inner, .brand, nav, footer { display: flex; align-items: center; }
-.header-inner { gap: 32px; height: 72px; }
+.header-inner { gap: 32px; height: 64px; }
 .brand {
   gap: 10px;
   color: var(--ink);
@@ -78,15 +78,15 @@ nav a { color: var(--muted); }
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
-.hero .shell { position: relative; isolation: isolate; padding-block: clamp(40px, 4.1vw, 62px); }
+.hero .shell { position: relative; isolation: isolate; padding-block: clamp(20px, 3vh, 36px); }
 h1 {
-  font-size: clamp(2.55rem, 4.35vw, 4.15rem);
+  font-size: clamp(2.5rem, 3.6vw, 3.5rem);
   line-height: 1.08;
   letter-spacing: -.055em;
   font-weight: 720;
 }
 em { color: var(--blue); font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; }
-.hero p { color: var(--muted); margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.12rem); max-width: 60%; }
+.hero p { color: var(--muted); margin-top: 8px; font-size: clamp(1rem, 1.25vw, 1.12rem); max-width: 60%; }
 .waves {
   position: absolute;
   z-index: -1;
@@ -101,13 +101,13 @@ em { color: var(--blue); font-family: Georgia, serif; font-weight: 400; letter-s
 #curvas path:first-child, #curvas path:last-child { stroke-width: 2; stroke-opacity: .86; }
 
 /* Herramientas de la colección */
-.collection { padding-block: 36px 72px; }
+.collection { padding-block: 24px 72px; }
 .toolbar, .search-field, .view-switch, button.control, .card-meta, .card-bottom {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.toolbar { margin-bottom: 22px; }
+.toolbar { margin-bottom: 16px; }
 .toolbar h2 {
   margin-right: auto;
   display: flex;
@@ -176,7 +176,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
 #filtros button, .message button { color: var(--blue); min-height: 44px; font-size: .9rem; font-weight: 600; }
 
 /* Las tarjetas conservan el encuadre completo del material matemático. */
-.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .video-grid.featured, .video-grid.by-topic { grid-template-columns: minmax(0, 1fr); }
 .video-card, .topic, .message {
   background: var(--paper);
@@ -337,7 +337,6 @@ footer.shell { flex-wrap: wrap; gap: 10px; justify-content: space-between; paddi
 @media (max-width: 1060px) {
   .shell { width: calc(100% - 56px); }
   .toolbar { flex-wrap: wrap; }
-  .toolbar h2 { flex-basis: 100%; }
   .search-field { flex: 1; }
   .video-grid { gap: 16px; }
   .video-card.vertical .card-content { padding: 20px; }
@@ -346,9 +345,11 @@ footer.shell { flex-wrap: wrap; gap: 10px; justify-content: space-between; paddi
   .card-description { font-size: .95rem; }
   .vertical .card-bottom { justify-content: flex-start; gap: 10px 18px; }
 }
+@media (max-width: 999px) {
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar h2 { flex-basis: 100%; }
+}
 @media (max-width: 880px) {
-  .video-grid { grid-template-columns: minmax(0, 1fr); }
-  .video-grid:not(.by-topic, .featured) { max-width: 640px; margin-inline: auto; }
   #filtros { grid-template-columns: 1fr 1fr; }
   .topic .video-preview { width: 190px; }
   .topic .vertical .video-preview { width: 90px; margin-inline: 50px; }
@@ -358,9 +359,49 @@ footer.shell { flex-wrap: wrap; gap: 10px; justify-content: space-between; paddi
   .featured .card-bottom { gap: 10px 16px; }
   .about .shell { gap: 5%; }
 }
+@media (min-width: 1000px) and (max-height: 760px) {
+  .header-inner { height: 56px; }
+  .hero .shell { padding-block: 12px; }
+  h1 { font-size: 2.25rem; }
+  .hero p { margin-top: 4px; font-size: 1rem; }
+  .collection { padding-top: 16px; }
+  .toolbar { margin-bottom: 12px; }
+}
+@media (min-width: 741px) {
+  .video-grid:not(.by-topic, .featured) {
+    .card-content { gap: 8px; padding: 16px; }
+    .card-meta { font-size: .78rem; gap: 8px; }
+    .category-chip { padding: 3px 8px; }
+    h3 { font-size: 1.25rem; line-height: 1.16; }
+    .card-description { font-size: .9rem; line-height: 1.45; }
+    .card-bottom { padding-top: 4px; justify-content: space-between; }
+    .card-action { min-height: 40px; padding-inline: 16px; font-size: .9rem; }
+
+    /* La descripción aprovecha todo el ancho bajo la miniatura vertical. */
+    .vertical {
+      display: grid;
+      grid-template-columns: 35% minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px 16px;
+      padding: 16px;
+    }
+    .vertical .card-content { display: contents; }
+    .vertical .video-preview {
+      grid-row: 1 / 3;
+      width: 100%;
+      align-self: center;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .vertical .card-meta { align-self: end; flex-direction: column; align-items: flex-start; }
+    .vertical .card-description, .vertical .card-bottom { grid-column: 1 / -1; }
+  }
+}
 @media (max-width: 740px) {
+  .video-grid { grid-template-columns: minmax(0, 1fr); }
+  .video-grid:not(.by-topic, .featured) { max-width: 640px; margin-inline: auto; }
   .shell { width: calc(100% - 36px); }
-  .header-inner { height: 64px; gap: 16px; }
+  .header-inner { gap: 16px; }
   nav { gap: 18px; }
   .hero p { max-width: 72%; }
   .waves { width: 64%; right: -25%; opacity: .55; }
