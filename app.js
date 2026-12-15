@@ -216,8 +216,9 @@ function mostrarTemas(resultados, categoria) {
   }
   for (const [nombre, grupo] of grupos) {
     const detalle = elemento("details", "", "topic");
-    detalle.open = true;
-    detalle.append(elemento("summary", nombre), ...grupo.map(crearTarjeta));
+    const cantidad = grupo.length;
+    const resumen = elemento("summary", `${nombre} (${cantidad} ${cantidad === 1 ? "video" : "videos"})`);
+    detalle.append(resumen, ...grupo.map(crearTarjeta));
     lista.append(detalle);
   }
 }
